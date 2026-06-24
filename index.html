@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit Converter</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="page-wrapper">
+
+    <header>
+      <h1>UNIT<br/>CONVERTER</h1>
+      <p class="tagline">Distances - Temperatures - Weights - Speeds</p>
+    </header>
+
+    <main>
+      <p class="description">
+        Select a conversion category, enter your value,  and choose the units.<br>
+        Hit <strong>Convert</strong>. Results appear instantly below.
+      </p>
+
+      <!-- FORM -->
+      <div class="card">
+
+        <!-- Category tabs -->
+        <div class="tabs" id="tabs">
+          <button class="tab active" data-cat="distance">Distance</button>
+          <button class="tab" data-cat="temperature">Temperature</button>
+          <button class="tab" data-cat="weight">Weight</button>
+          <button class="tab" data-cat="speed">Speed</button>
+        </div>
+
+        <!-- Input row -->
+        <div class="input-row">
+          <input
+            type="number"
+            id="inputValue"
+            placeholder="Enter value..."
+            aria-label="Value to convert"
+          />
+          <select id="fromUnit" aria-label="Convert from"></select>
+          <span class="arrow">→</span>
+          <select id="toUnit" aria-label="Convert to"></select>
+        </div>
+
+        <button id="convertBtn" onclick="convert()">Convert</button>
+      </div>
+
+      <!-- RESULT -->
+      <div class="result-box" id="resultBox" aria-live="polite">
+        <span id="resultText">-</span>
+      </div>
+
+    </main>
+
+    <footer>
+      <p>&copy; Jacob Fyffe.</p>
+    </footer>
+
+  </div>
+
+  <script src="converter.js"></script>
+</body>
+</html>
